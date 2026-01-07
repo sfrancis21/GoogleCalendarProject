@@ -1,0 +1,17 @@
+create event Event1 from 2025-10-28T08:00 to 2025-10-29T11:00
+create calendar --name newCal --timezone America/New_York
+use calendar --name newCal
+copy events on 2025-11-01 --target otherCal to 2026-02-18
+edit event place Event1 from 2025-10-28T08:00 to 2025-10-29T11:00 EventNew1
+create event "Event Series 1" from 2025-10-28T10:00 to 2025-10-28T12:00 repeats MTWU for 7 times
+create event "Event Series 2" from 2025-13-03T15:30 to 2025-11-03T17:30 repeats V until 2025-11-24
+edit series location "Event Series 1" from 2025-10-28T10:00 with online
+create event Event1 on 2025-10-28T08:00
+copy events on 2025-10-28 --target newCal to 2026-10-20
+edit events start Event1 from 2025-10-28T08:00 with 2025-10-28T10:00
+edit event subject Event1 from 2025-10-28T10:10 to 2025-10-28T17:00 with AllDayEvent1
+print events on 2025-10-40
+print events from 2025-11-03T15:30 to 2025-11-08T17:00
+show status on 2025-10-28T10:00
+show status on 2025-10-28T8:00
+exit

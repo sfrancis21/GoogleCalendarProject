@@ -1,0 +1,11 @@
+create calendar --name cal1 --timezone America/New_York
+use calendar --name cal1
+create event "test edit event" from 2025-10-26T08:00 to 2025-10-26T10:00
+edit event subject "test edit event" from 2025-10-26T08:00 to 2025-10-26T10:00 with hello
+print events from 2025-10-26T08:00 to 2025-10-26T10:00
+create event "test edit events" from 2025-10-27T08:00 to 2025-10-27T10:00 repeats M for 5 times
+edit events subject "test edit events" from 2025-11-03T08:00 with helloEvents
+print events from 2025-10-27T08:00 to 2025-11-24T10:00
+edit series subject "test edit events" from 2025-11-03T08:00 with fixedEvents
+edit event end "test edit events" from 2025-10-27T08:00 to 2025-10-27T10:00 with 2025-10-27T12:00
+print events from 2025-10-27T08:00 to 2025-11-24T10:00

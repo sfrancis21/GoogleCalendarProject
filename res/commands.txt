@@ -1,0 +1,28 @@
+create calendar --name CalendarOne --timezone America/Chicago
+use calendar --name CalendarOne
+edit calendar --name CalendarOne --property name MainCalendar
+create calendar --name CalendarCopy --timezone America/New_York
+create event Event1 from 2025-10-28T08:00 to 2025-10-29T11:00
+copy event Event1 on 2025-10-28T08:00 --target CalendarCopy to 2025-11-15T09:00
+edit event subject Event1 from 2025-10-28T08:00 to 2025-10-29T11:00 with EventNew1
+create event "Event Series 1" from 2025-10-28T10:00 to 2025-10-28T12:00 repeats MTWU for 7 times
+create event "Event Series 2" from 2025-11-03T15:30 to 2025-11-03T17:30 repeats M until 2025-11-24
+copy events on 2025-11-03 --target CalendarCopy to 2026-01-11
+copy events between 2025-11-10 and 2025-11-24 --target CalendarCopy to 2026-02-18
+edit series location "Event Series 1" from 2025-10-28T10:00 with online
+create event EventNew1 on 2025-10-28
+edit events start EventNew1 from 2025-10-28T08:00 with 2025-10-28T10:00
+edit event subject EventNew1 from 2025-10-28T10:00 to 2025-10-28T17:00 with AllDayEvent1
+edit event location AllDayEvent1 from 2025-10-28T10:00 to 2025-10-28T17:00 with physical
+edit event description AllDayEvent1 from 2025-10-28T10:00 to 2025-10-28T17:00 with "Used to be All day"
+edit event status AllDayEvent1 from 2025-10-28T10:00 to 2025-10-28T17:00 with private
+create event "All Day Series Repeat" on 2025-11-05 repeats WF for 4 times
+create event "All Day Series Until" on 2025-11-08 repeats S until 2025-11-27
+edit calendar --name MainCalendar --property timezone America/New_York
+print events on 2025-10-28
+print events from 2025-11-03T15:30 to 2025-11-08T17:00
+show status on 2025-10-28T10:00
+show status on 2025-10-28T08:00
+export cal googleCal.csv
+export cal googleCal.ical
+exit
